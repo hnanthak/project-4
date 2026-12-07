@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="VirtualWorld - After" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="VirtualWorld" />
+    <module name="After" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/After" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

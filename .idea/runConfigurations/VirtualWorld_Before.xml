@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="VirtualWorld - Before" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="VirtualWorld" />
+    <module name="Before" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/Before" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

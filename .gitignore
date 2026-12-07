@@ -1,0 +1,18 @@
+# Compiled class files and build output
+*.class
+*/target/
+out/
+
+# Log files and crash logs
+*.log
+hs_err_pid*
+replay_pid*
+
+# Archives (but keep the Processing library each module needs)
+*.jar
+*.zip
+!Before/lib/processing-experimental.jar
+!After/lib/processing-experimental.jar
+
+# macOS
+.DS_Store
