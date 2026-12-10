@@ -24,6 +24,7 @@ public final class WorldModel {
     private Background[][] background;
     private Entity[][] occupancy;
     private Set<Entity> entities;
+    private int score = 0;
 
     public WorldModel() {
 
@@ -352,5 +353,15 @@ public final class WorldModel {
             if(log != null) list.add(log);
         }
         return list;
+    }
+
+    /**
+     * when the squirrel eat the corn from the tree before the enitity chops the tree the score goes up by one
+     */
+    public int getScore() {
+        return score;
+    }
+    public void increaseScore() {
+        score++;
     }
 }

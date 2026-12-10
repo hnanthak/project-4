@@ -25,6 +25,18 @@ public final class WorldView {
     public void drawViewport() {
         drawBackground();
         drawEntities();
+        drawScore();
+    }
+
+    /**
+     * creating a score board on the screen
+     */
+    public void drawScore() {
+        screen.fill(0);
+        screen.rect(490, 10, 140, 35);
+        screen.fill(255);
+        screen.textSize(20);
+        screen.text("Score: " + world.getScore(), 500, 35);
     }
 
     public void drawEntities() {
