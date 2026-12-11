@@ -73,7 +73,7 @@ public final class VirtualWorld extends PApplet {
         double appTime = (System.currentTimeMillis() - startTimeMillis) * 0.001;
         double frameTime = (appTime - scheduler.getCurrentTime())/timeScale;
         this.update(frameTime);
-
+        //background(0);
         view.drawViewport();
     }
 
@@ -98,6 +98,12 @@ public final class VirtualWorld extends PApplet {
             @Override
             public void run() {
                 spawnSquirrel(pressed);
+            }
+        }, 1000);
+        timer.schedule(new TimerTask() {
+            @Override
+            public void run() {
+                removeHole(pressed);
             }
         }, 1000);
 
@@ -224,5 +230,24 @@ public final class VirtualWorld extends PApplet {
 
         world.addEntity(squirrel);
         squirrel.scheduleActions(scheduler, world, imageStore);
+    }
+
+    public void removeHole(Point center){
+
+
+        for(int dy=-1; dy<=1; dy++){
+            for(int dx=-1;dx<=1;dx++){
+                Point pos= new Point(center.x+dx, center.y+dy);
+                if (world.withinBounds(pos)){
+
+                    Background grass= new Background("grass", imageStore.getImageList("grass"));
+                    world.setBackgroundCell(pos,grass);
+                }
+
+
+            }
+
+        }
+
     }
 }
