@@ -165,9 +165,10 @@ public final class VirtualWorld extends PApplet {
                     Background hole= new Background(key, imageStore.getImageList(key));
                     world.setBackgroundCell(pos,hole);
                 }
+                index ++;
 
             }
-            index ++;
+
         }
     }
 

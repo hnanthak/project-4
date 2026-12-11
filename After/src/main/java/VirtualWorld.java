@@ -1,6 +1,9 @@
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.*;
+import java.util.Timer;
+import java.util.TimerTask;
+
 
 import processing.core.*;
 
@@ -34,6 +37,8 @@ public final class VirtualWorld extends PApplet {
     private  WorldModel world;
     private  WorldView view;
     private  EventScheduler scheduler;
+    private int squirrel_count;
+    private Timer timer = new Timer(true);
 
     public void settings() {
         size(VIEW_WIDTH, VIEW_HEIGHT);
@@ -51,7 +56,7 @@ public final class VirtualWorld extends PApplet {
         this.scheduler = new EventScheduler();
         this.startTimeMillis = System.currentTimeMillis();
 
-        Point squirrelPos = new Point(2, 2);
+        /**Point squirrelPos = new Point(2, 2);
         if(!world.isOccupied(squirrelPos)) {
             Squirrel squirrel = new Squirrel("squirrel1", squirrelPos, imageStore.getImageList("squirrel"), 0.2, 0.6);
             world.addEntity(squirrel);
@@ -59,13 +64,16 @@ public final class VirtualWorld extends PApplet {
         } else {
             System.out.println("pos occupied");
         }
+         **/
         this.scheduleActions(world, scheduler, imageStore);
     }
+
 
     public void draw() {
         double appTime = (System.currentTimeMillis() - startTimeMillis) * 0.001;
         double frameTime = (appTime - scheduler.getCurrentTime())/timeScale;
         this.update(frameTime);
+
         view.drawViewport();
     }
 
@@ -84,6 +92,15 @@ public final class VirtualWorld extends PApplet {
             Entity entity = entityOptional.get();
             System.out.println(entity.getId() + ": " + entity.getClass());
         }
+        createHole(pressed);
+        Point spawn= new Point(pressed.x+6, pressed.y);
+        timer.schedule(new TimerTask() {
+            @Override
+            public void run() {
+                spawnSquirrel(pressed);
+            }
+        }, 1000);
+
 
     }
 
@@ -173,5 +190,39 @@ public final class VirtualWorld extends PApplet {
         virtualWorld.update(lifetime);
 
         return virtualWorld.world.log();
+    }
+    public void createHole(Point center){
+        int index=0;
+
+        for(int dy=-1; dy<=1; dy++){
+            for(int dx=-1;dx<=1;dx++){
+                Point pos= new Point(center.x+dx, center.y+dy);
+                if (world.withinBounds(pos)){
+                    String key = "hole"+index;
+
+                    Background hole= new Background(key, imageStore.getImageList(key));
+                    world.setBackgroundCell(pos,hole);
+                }
+                index ++;
+
+            }
+
+        }
+    }
+    public void spawnSquirrel(Point center){
+        if (!world.withinBounds(center) || world.isOccupied(center)) {
+            return;
+        }
+
+        Squirrel squirrel = new Squirrel(
+                "squirrel" + squirrel_count++,
+                center,
+                imageStore.getImageList("squirrel"),
+                0.2,
+                0.6
+        );
+
+        world.addEntity(squirrel);
+        squirrel.scheduleActions(scheduler, world, imageStore);
     }
 }
