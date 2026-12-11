@@ -68,6 +68,11 @@ public final class VirtualWorld extends PApplet {
             System.out.println(entity.getId() + ": " + entity.getKind() + " : " + entity.getHealth());
         }
 
+        createHole(pressed);
+
+
+
+
     }
 
     public void scheduleActions(WorldModel world, EventScheduler scheduler, ImageStore imageStore) {
@@ -93,6 +98,7 @@ public final class VirtualWorld extends PApplet {
             }
             view.shiftView(dx, dy);
         }
+
     }
 
     public static Background createDefaultBackground(ImageStore imageStore) {
@@ -148,4 +154,21 @@ public final class VirtualWorld extends PApplet {
 
         return virtualWorld.world.log();
     }
+    public void createHole(Point center){
+        int index=0;
+
+        for(int dy=-1; dy<=1; dy++){
+            for(int dx=-1;dx<=1;dx++){
+                Point pos= new Point(center.x+dx, center.y+dy);
+                if (world.withinBounds(pos)){
+                    String key = "hole"+index;
+                    Background hole= new Background(key, imageStore.getImageList(key));
+                    world.setBackgroundCell(pos,hole);
+                }
+
+            }
+            index ++;
+        }
+    }
+
 }
