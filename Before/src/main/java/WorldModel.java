@@ -24,6 +24,7 @@ public final class WorldModel {
     private Background[][] background;
     private Entity[][] occupancy;
     private Set<Entity> entities;
+    private int score = 0;
 
     public WorldModel() {
 
@@ -365,5 +366,12 @@ public final class WorldModel {
             if(log != null) list.add(log);
         }
         return list;
+    }
+
+    public int getScore() {
+        return score;
+    }
+    public void increaseScore() {
+        score++;
     }
 }

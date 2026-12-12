@@ -42,6 +42,17 @@ public final class VirtualWorld extends PApplet {
         this.view = new WorldView(VIEW_ROWS, VIEW_COLS, this, world, TILE_WIDTH, TILE_HEIGHT);
         this.scheduler = new EventScheduler();
         this.startTimeMillis = System.currentTimeMillis();
+
+        Point squirrelPos = new Point(2, 2);
+        if (!world.isOccupied(squirrelPos)) {
+            Entity squirrel = Entity.createSquirrel(
+                    "squirrel" + squirrelPos, squirrelPos,
+                    imageStore.getImageList("squirrel"),
+                    0.15,
+                    0.08
+            );
+            world.addEntity(squirrel);
+        }
         this.scheduleActions(this.world, this.scheduler, this.imageStore);
     }
 
