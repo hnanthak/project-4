@@ -224,8 +224,8 @@ public final class VirtualWorld extends PApplet {
                 "squirrel" + squirrel_count++,
                 center,
                 imageStore.getImageList("squirrel"),
-                0.2,
-                0.6
+                0.15,
+                0.08
         );
 
         world.addEntity(squirrel);
