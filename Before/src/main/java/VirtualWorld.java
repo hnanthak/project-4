@@ -108,18 +108,9 @@ public final class VirtualWorld extends PApplet {
         }
 
         createHole(pressed);
-
-// Two tiles to the right of the clicked position
         Point spawnPos = new Point(pressed.x +1, pressed.y);
-
-
         pendingSpawns.put(spawnPos, millis() + 1000);
-
-
         pendingRemovals.put(pressed, millis() + 2000);
-
-
-
 
     }
 
