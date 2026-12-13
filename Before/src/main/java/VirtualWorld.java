@@ -171,5 +171,24 @@ public final class VirtualWorld extends PApplet {
 
         }
     }
+    public void removeHole(Point center){
+
+
+        for(int dy=-1; dy<=1; dy++){
+            for(int dx=-1;dx<=1;dx++){
+                Point pos= new Point(center.x+dx, center.y+dy);
+                if (world.withinBounds(pos)){
+
+                    Background grass= new Background("grass", imageStore.getImageList("grass"));
+                    world.setBackgroundCell(pos,grass);
+                }
+
+
+            }
+
+        }
+
+    }
+
 
 }
