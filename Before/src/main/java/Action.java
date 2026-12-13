@@ -40,7 +40,7 @@ public final class Action {
             case SAPLING -> this.entity.executeSaplingActivity(this.world, this.imageStore, scheduler);
             case TREE -> this.entity.executeTreeActivity(this.world, this.imageStore, scheduler);
             case FAIRY -> this.entity.executeFairyActivity(this.world, this.imageStore, scheduler);
-            case SQUIRREL -> this.entity.executeFairyActivity(this.world, this.imageStore, scheduler);
+            case SQUIRREL -> this.entity.executeSquirrelActivity(this.world, this.imageStore, scheduler);
 
             case DUDE_NOT_FULL -> this.entity.executeDudeNotFullActivity(this.world, this.imageStore, scheduler);
             case DUDE_FULL -> this.entity.executeDudeFullActivity(this.world, this.imageStore, scheduler);
