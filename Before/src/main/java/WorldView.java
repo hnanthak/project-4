@@ -23,7 +23,7 @@ public final class WorldView {
     }
 
     public void drawViewport() {
-        drawBackground();
+        screen.background(0);        drawBackground();
         drawEntities();
         drawScore();
     }

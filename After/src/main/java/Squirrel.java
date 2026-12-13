@@ -1,6 +1,10 @@
 import java.util.List;
 import java.util.Optional;
 import processing.core.PImage;
+import java.util.Queue;
+import java.util.LinkedList;
+import java.util.Map;
+import java.util.HashMap;
 
 public class Squirrel extends Movable {
     public Squirrel(String id, Point position, List<PImage> images, double actionPeriod, double animationPeriod) {
@@ -43,16 +47,29 @@ public class Squirrel extends Movable {
 
     @Override
     public Point nextPosition(WorldModel world, Point destPos) {
-        int horiz = Integer.signum(destPos.x - getPosition().x);
-        Point newPos = new Point(getPosition().x + horiz, getPosition().y);
-        if (horiz == 0 || world.isOccupied(newPos)) {
-            int vert = Integer.signum(destPos.y - getPosition().y);
-
-            newPos = new Point(getPosition().x, getPosition().y + vert);
-            if (vert == 0 || world.isOccupied(newPos)) {
-                newPos = getPosition();
+        Point start = getPosition();
+        Queue<Point> queue = new LinkedList<>();
+        Map<Point, Point> previous = new HashMap<>();
+        queue.add(start);
+        previous.put(start, null);
+        while(!queue.isEmpty()) {
+            Point current = queue.poll();
+            if(current.adjacent(destPos)) {
+                while(previous.get(current) != null && !previous.get(current).equals(start)) {                    current = previous.get(current);
+                }
+                return current;
+            }
+            for(Point p : List.of(
+                    new Point(current.x+1, current.y),
+                    new Point(current.x-1, current.y),
+                    new Point(current.x, current.y+1),
+                    new Point(current.x, current.y-1))) {
+                if(world.withinBounds(p) && !world.isOccupied(p) && !previous.containsKey(p)) {
+                    queue.add(p);
+                    previous.put(p, current);
+                }
             }
         }
-        return newPos;
+        return start;
     }
 }

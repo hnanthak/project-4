@@ -517,6 +517,33 @@ public class Entity {
         return new Entity(EntityKind.SQUIRREL, id, position, images, 0, 0, actionPeriod, animationPeriod, 0, 0);
     }
 
+    public Point nextPositionSquirrel(WorldModel world, Point destPos) {
+        Point start = this.position;
+        Queue<Point> queue = new LinkedList<>();
+        Map<Point, Point> previous = new HashMap<>();
+        queue.add(start);
+        previous.put(start, null);
+        while(!queue.isEmpty()) {
+            Point current = queue.poll();
+            if(current.adjacent(destPos)) {
+                while(previous.get(current) != null && !previous.get(current).equals(start)) {                    current = previous.get(current);
+                }
+                return current;
+            }
+            for(Point p : List.of(
+                    new Point(current.x+1, current.y),
+                    new Point(current.x-1, current.y),
+                    new Point(current.x, current.y+1),
+                    new Point(current.x, current.y-1))) {
+                if(world.withinBounds(p) && !world.isOccupied(p) && !previous.containsKey(p)) {
+                    queue.add(p);
+                    previous.put(p, current);
+                }
+            }
+        }
+        return start;
+    }
+
     public boolean moveToSquirrel(WorldModel world, Entity target, EventScheduler scheduler) {
         if (this.position.adjacent(target.position)) {
             //Tree tree = (Tree) target;
@@ -528,7 +555,7 @@ public class Entity {
             }
             return true;
         } else {
-            Point nextPos = nextPositionFairy(world, target.getPosition());
+            Point nextPos = nextPositionSquirrel(world, target.getPosition());
             if (!this.position.equals(nextPos)) {
                 world.moveEntity(scheduler, this, nextPos);
             }

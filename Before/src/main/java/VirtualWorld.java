@@ -201,7 +201,14 @@ public final class VirtualWorld extends PApplet {
                 Point pos= new Point(center.x+dx, center.y+dy);
                 if (world.withinBounds(pos)){
                     String key = "hole"+index;
-                    Background hole= new Background(key, imageStore.getImageList(key));
+                    //Background hole= new Background(key, imageStore.getImageList(key));
+                    PImage tile = imageStore.getImageList("grass").get(0).copy();
+                    PImage holeImage = imageStore.getImageList(key).get(0);
+
+                    tile.blend(holeImage, 0, 0, holeImage.width, holeImage.height,
+                            0, 0, tile.width, tile.height, BLEND);
+
+                    Background hole = new Background(key, List.of(tile));
                     world.setBackgroundCell(pos,hole);
                 }
                 index ++;
@@ -244,6 +251,7 @@ public final class VirtualWorld extends PApplet {
         );
 
         world.addEntity(squirrel);
+        System.out.println("squirrel spawned: " + squirrel.getId());
         squirrel.scheduleActions(scheduler, world, imageStore);
     }
 }
