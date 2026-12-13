@@ -26,6 +26,9 @@ public final class VirtualWorld extends PApplet {
     private WorldModel world;
     private WorldView view;
     private EventScheduler scheduler;
+    private int squirrelCount = 0;
+    private Map<Point, Integer> pendingSpawns = new HashMap<>();
+    private Map<Point, Integer> pendingRemovals = new HashMap<>();
 
     public void settings() {
         size(VIEW_WIDTH, VIEW_HEIGHT);
@@ -43,24 +46,45 @@ public final class VirtualWorld extends PApplet {
         this.scheduler = new EventScheduler();
         this.startTimeMillis = System.currentTimeMillis();
 
-        Point squirrelPos = new Point(2, 2);
-        if (!world.isOccupied(squirrelPos)) {
-            Entity squirrel = Entity.createSquirrel(
-                    "squirrel" + squirrelPos, squirrelPos,
-                    imageStore.getImageList("squirrel"),
-                    0.15,
-                    0.08
-            );
-            world.addEntity(squirrel);
-        }
+
         this.scheduleActions(this.world, this.scheduler, this.imageStore);
     }
 
     public void draw() {
-        double appTime = (System.currentTimeMillis() - this.startTimeMillis) * 0.001;
-        double frameTime = (appTime - this.scheduler.getCurrentTime());
-        this.update(frameTime);
-        this.view.drawViewport();
+        double appTime =
+                (System.currentTimeMillis() - startTimeMillis) * 0.001;
+
+        double frameTime = appTime - scheduler.getCurrentTime();
+
+        update(frameTime);
+
+        int now = millis();
+
+        Iterator<Map.Entry<Point, Integer>> spawnIterator =
+                pendingSpawns.entrySet().iterator();
+
+        while (spawnIterator.hasNext()) {
+            Map.Entry<Point, Integer> entry = spawnIterator.next();
+
+            if (now >= entry.getValue()) {
+                spawnSquirrel(entry.getKey());
+                spawnIterator.remove();
+            }
+        }
+
+        Iterator<Map.Entry<Point, Integer>> removalIterator =
+                pendingRemovals.entrySet().iterator();
+
+        while (removalIterator.hasNext()) {
+            Map.Entry<Point, Integer> entry = removalIterator.next();
+
+            if (now >= entry.getValue()) {
+                removeHole(entry.getKey());
+                removalIterator.remove();
+            }
+        }
+
+        view.drawViewport();
     }
 
     public void update(double frameTime){
@@ -79,7 +103,20 @@ public final class VirtualWorld extends PApplet {
             System.out.println(entity.getId() + ": " + entity.getKind() + " : " + entity.getHealth());
         }
 
+        if (!world.withinBounds(pressed)) {
+            return;
+        }
+
         createHole(pressed);
+
+// Two tiles to the right of the clicked position
+        Point spawnPos = new Point(pressed.x +1, pressed.y);
+
+
+        pendingSpawns.put(spawnPos, millis() + 1000);
+
+
+        pendingRemovals.put(pressed, millis() + 2000);
 
 
 
@@ -202,4 +239,20 @@ public final class VirtualWorld extends PApplet {
     }
 
 
+    public void spawnSquirrel(Point pos) {
+        if (!world.withinBounds(pos) || world.isOccupied(pos)) {
+            return;
+        }
+
+        Entity squirrel = Entity.createSquirrel(
+                "squirrel" + squirrelCount++,
+                pos,
+                imageStore.getImageList("squirrel"),
+                0.15,
+                0.08
+        );
+
+        world.addEntity(squirrel);
+        squirrel.scheduleActions(scheduler, world, imageStore);
+    }
 }
